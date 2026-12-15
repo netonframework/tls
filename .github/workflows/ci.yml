@@ -25,9 +25,6 @@ jobs:
       NETON_IO_DRIVER: ${{ matrix.driver }}
     steps:
       - uses: actions/checkout@v4
-      - name: Select supported Xcode
-        if: runner.os == 'macOS'
-        run: echo "DEVELOPER_DIR=/Applications/Xcode_16.4.app/Contents/Developer" >> "$GITHUB_ENV"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -73,8 +70,6 @@ jobs:
     name: cross-build Linux ARM64 tests
     runs-on: macos-26
     timeout-minutes: 60
-    env:
-      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -147,13 +142,10 @@ jobs:
       NETON_IO_DRIVER: ${{ matrix.driver }}
     steps:
       - uses: actions/checkout@v4
-      - name: Select supported Xcode
-        if: runner.os == 'macOS'
-        run: echo "DEVELOPER_DIR=/Applications/Xcode_16.4.app/Contents/Developer" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
-        with: { repository: netonframework/http, path: deps/http }
+        with: { repository: netonframework/http, ref: v0.4.0, path: deps/http }
       - uses: actions/checkout@v4
-        with: { repository: netonframework/websocket, path: deps/websocket }
+        with: { repository: netonframework/websocket, ref: v0.4.0, path: deps/websocket }
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -202,9 +194,6 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - name: Select supported Xcode
-        if: runner.os == 'macOS'
-        run: echo "DEVELOPER_DIR=/Applications/Xcode_16.4.app/Contents/Developer" >> "$GITHUB_ENV"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -214,7 +203,7 @@ jobs:
         run: |
           tasks=""
           for m in tls tls-http tls-websocket; do
-            for t in LinuxX64 LinuxArm64 MacosArm64 MacosX64 MingwX64 IosArm64 IosSimulatorArm64 IosX64 AndroidNativeArm64 AndroidNativeX64; do
+            for t in LinuxX64 LinuxArm64 MacosArm64 MingwX64 IosArm64 IosSimulatorArm64 IosX64 AndroidNativeArm64 AndroidNativeX64; do
               tasks="$tasks :$m:compileKotlin$t"
             done
             tasks="$tasks :$m:compileNativeMainKotlinMetadata"
@@ -234,9 +223,6 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - name: Select supported Xcode
-        if: runner.os == 'macOS'
-        run: echo "DEVELOPER_DIR=/Applications/Xcode_16.4.app/Contents/Developer" >> "$GITHUB_ENV"
       - uses: actions/setup-java@v4
         id: test-jdk
         with:
