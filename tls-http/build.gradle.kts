@@ -28,7 +28,7 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(project(":tls"))
-            api("com.netonstream:http:0.3.1")
+            api("com.netonstream:http:0.4.0")
         }
         commonTest.dependencies { implementation(kotlin("test")) }
     }

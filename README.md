@@ -3,13 +3,13 @@
 TLS for Kotlin/Native as a `com.netonstream:io` `IoStream`, built on `com.netonstream:openssl` (OpenSSL 4.0.2).
 Package `neton.tls`. See [SPEC.md](SPEC.md).
 
-Three artifacts, release 0.2.0 (Kotlin 2.4.20; the build refuses anything lower):
+Three candidate artifacts at 0.4.0 (Kotlin 2.5.0):
 
 | Coordinate | What | Depends on |
 |---|---|---|
-| `com.netonstream:tls` | `tlsConnect` / `tlsAccept` → `TlsStream` (an `IoStream`); `systemTrustRootsPem()`; `peerIdentityOf(host)` | `io:0.3.2`, `openssl:4.0.2` |
-| `com.netonstream:tls-http` | `HttpsConnector` for `com.netonstream:http`'s pooling client (hyper-rustls) | `tls`, `http:0.2.0` |
-| `com.netonstream:tls-websocket` | `WssConnector` for `wss://` in `com.netonstream:websocket` | `tls`, `websocket:0.2.0` |
+| `com.netonstream:tls` | `tlsConnect` / `tlsAccept` → `TlsStream` (an `IoStream`); `systemTrustRootsPem()`; `peerIdentityOf(host)` | `io:0.5.0`, `openssl:4.1.0-1` |
+| `com.netonstream:tls-http` | `HttpsConnector` for `com.netonstream:http`'s pooling client (hyper-rustls) | `tls`, `http:0.4.0` |
+| `com.netonstream:tls-websocket` | `WssConnector` for `wss://` in `com.netonstream:websocket` | `tls`, `websocket:0.4.0` |
 
 ```kotlin
 // HTTPS: system roots, ALPN h2 then http/1.1; HTTP/2 when the server picks it

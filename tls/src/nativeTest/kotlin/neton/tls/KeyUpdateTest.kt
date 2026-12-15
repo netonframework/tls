@@ -56,7 +56,7 @@ private class RawTlsServer(private val stream: IoStream, id: TestIdentity) {
     suspend fun flushOut() = writeLock.withLock {
         while (true) {
             val n = scratch.usePinned { BIO_read(net, it.addressOf(0), scratch.size) }
-            if (n <= 0) return
+            if (n <= 0) break
             stream.write(Buffer().also { it.writeBytes(scratch, 0, n) })
         }
     }
