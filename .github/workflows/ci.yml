@@ -40,7 +40,7 @@ jobs:
         run: |
           target="${{ matrix.target }}"
           t="$(echo "${target:0:1}" | tr '[:upper:]' '[:lower:]')${target:1}"
-          ./gradlew :tls:${t}Test :tls-http:${t}Test :tls-websocket:${t}Test -PskipComposition --no-daemon --stacktrace --continue
+          bash .github/gradle-ci.sh :tls:${t}Test :tls-http:${t}Test :tls-websocket:${t}Test -PskipComposition --no-daemon --stacktrace --continue
       - name: Summary
         if: always()
         shell: bash
@@ -78,7 +78,7 @@ jobs:
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
       - name: Link test executables
-        run: ./gradlew --no-daemon :tls:linkDebugTestLinuxArm64 :tls-http:linkDebugTestLinuxArm64 :tls-websocket:linkDebugTestLinuxArm64 --console=plain
+        run: bash .github/gradle-ci.sh --no-daemon :tls:linkDebugTestLinuxArm64 :tls-http:linkDebugTestLinuxArm64 :tls-websocket:linkDebugTestLinuxArm64
       - name: Package exact binaries
         run: |
           mkdir arm64-tests
@@ -162,7 +162,7 @@ jobs:
           target="${{ matrix.target }}"
           t="$(echo "${target:0:1}" | tr '[:upper:]' '[:lower:]')${target:1}"
           echo "http $(git -C deps/http rev-parse --short HEAD), websocket $(git -C deps/websocket rev-parse --short HEAD)"
-          ./gradlew --include-build deps/http --include-build deps/websocket \
+          bash .github/gradle-ci.sh --include-build deps/http --include-build deps/websocket \
             :tls-http:${t}Test --tests '*CompositionTest*' :tls-websocket:${t}Test --tests '*CompositionTest*' --no-daemon --stacktrace --continue
       - name: Summary
         if: always()
@@ -208,7 +208,7 @@ jobs:
             done
             tasks="$tasks :$m:compileNativeMainKotlinMetadata"
           done
-          ./gradlew --no-daemon --stacktrace $tasks
+          bash .github/gradle-ci.sh --no-daemon --stacktrace $tasks
 
   test-jvm:
     # The JVM target: TLS through openssl-kotlin's JNI library (the jar's library for this host), compositions included.
@@ -235,7 +235,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Test
         shell: bash
-        run: ./gradlew :tls:jvmTest :tls-http:jvmTest :tls-websocket:jvmTest -PtestJavaHome="${{ steps.test-jdk.outputs.path }}" --no-daemon --stacktrace --continue
+        run: bash .github/gradle-ci.sh :tls:jvmTest :tls-http:jvmTest :tls-websocket:jvmTest -PtestJavaHome="${{ steps.test-jdk.outputs.path }}" --no-daemon --stacktrace --continue
       - name: Summary
         if: always()
         shell: bash
